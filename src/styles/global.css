@@ -1,0 +1,179 @@
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/oswald/600.css';
+
+/* Palette : l'univers chaud du flyer, désaturé pour le web.
+   Les couleurs vives sont réservées aux titres, boutons et petites touches. */
+:root {
+  --cream: #fff8f0;
+  --cream-deep: #fdeee2;
+  --peach: #fbe0d0;
+  --rose-soft: #f7d6d6;
+  --sun: #f6b24a;
+  --coral: #e0674c;
+  --coral-dark: #b8432b; /* boutons : contraste AA avec du blanc */
+  --indigo: #2a1f7a; /* titres, clin d'œil au flyer */
+  --ink: #241a17;
+  --ink-soft: #4a3a34;
+  --white: #ffffff;
+
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-title: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+
+  --radius: 18px;
+  --maxw: 1100px;
+  --gutter: clamp(1.1rem, 4vw, 2rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 125%; /* 20px de base : lisibilité seniors */
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--indigo);
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+
+h1,
+h2 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3.3rem);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--coral-dark);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(3rem, 8vw, 5.5rem);
+}
+
+.section--tint {
+  background: var(--cream-deep);
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 40em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 3rem;
+  padding: 0.75em 1.4em;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn--call {
+  background: var(--coral-dark);
+  color: var(--white);
+  box-shadow: 0 6px 18px rgba(184, 67, 43, 0.28);
+}
+
+.btn--call:hover {
+  background: #9e3521;
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.btn--ghost:hover {
+  background: rgba(42, 31, 122, 0.06);
+}
+
+.btn svg {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
+}

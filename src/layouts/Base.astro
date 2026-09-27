@@ -1,0 +1,212 @@
+---
+import '../styles/global.css';
+import PhoneIcon from '../components/PhoneIcon.astro';
+import { site, contact, legal } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === '/';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.description,
+  telephone: contact.phoneIntl,
+  url: Astro.site?.toString(),
+  ...(contact.email && { email: contact.email }),
+  areaServed: site.cities.map((name) => ({ '@type': 'City', name })),
+  paymentAccepted: 'CESU, chèque, virement',
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fff8f0" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/">
+          <span class="brand__name">Magda</span>
+          <span class="brand__tag">Accompagnement au bien vieillir</span>
+        </a>
+        <a class="btn btn--call header-call" href={contact.phoneHref}>
+          <PhoneIcon />
+          <span>{contact.phoneDisplay}</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div>
+          <p class="site-footer__brand">Magda · Accompagnement au bien vieillir</p>
+          <p>Accompagnement de seniors autonomes à {site.cities.join(', ')} et alentours.</p>
+        </div>
+        <div>
+          <p>
+            <a href={contact.phoneHref}><strong>{contact.phoneDisplay}</strong></a>
+            {contact.email && (
+              <>
+                <br />
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </>
+            )}
+          </p>
+          <p><a href="/mentions-legales/">Mentions légales</a></p>
+        </div>
+      </div>
+      <p class="container site-footer__copy">© {new Date().getFullYear()} {legal.fullName}</p>
+    </footer>
+
+    <!-- Barre d'appel fixe sur mobile : le téléphone reste toujours à portée de pouce -->
+    <div class="call-bar">
+      <a class="btn btn--call" href={contact.phoneHref}>
+        <PhoneIcon />
+        <span>Appeler Magda · {contact.phoneDisplay}</span>
+      </a>
+    </div>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--indigo);
+    color: var(--white);
+    padding: 0.6em 1em;
+    border-radius: 8px;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 248, 240, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--peach);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.7rem;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1.15;
+  }
+  .brand__name {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--indigo);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .brand__tag {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .header-call {
+    min-height: 2.6rem;
+    padding: 0.5em 1.1em;
+    font-size: 1rem;
+  }
+
+  .site-footer {
+    background: var(--indigo);
+    color: #f1ecff;
+    padding-block: 2.5rem 1.5rem;
+    font-size: 0.95rem;
+  }
+  .site-footer a {
+    color: var(--white);
+  }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .site-footer__brand {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--white);
+  }
+  .site-footer__copy {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  .call-bar {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .brand__tag {
+      display: none;
+    }
+    .header-call span {
+      display: none; /* en-tête compact : icône seule, la barre du bas porte le numéro */
+    }
+    .header-call {
+      padding: 0.5em 0.8em;
+    }
+    .call-bar {
+      display: block;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 60;
+      padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 248, 240, 0.96);
+      border-top: 1px solid var(--peach);
+    }
+    .call-bar .btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .site-footer {
+      padding-bottom: 6rem;
+    }
+  }
+</style>
