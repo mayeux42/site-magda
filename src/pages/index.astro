@@ -31,7 +31,7 @@ const services = [
   },
   {
     title: 'Répit pour les aidants',
-    text: 'Je prends le relais quelques heures pour que vous puissiez souffler, en confiance.',
+    text: 'Pendant que nous partons en sortie, les proches qui aident au quotidien peuvent souffler.',
     icon: 'heart',
   },
 ];
@@ -51,8 +51,7 @@ const cities = [
         <p class="eyebrow">Bayonne · Ondres · Capbreton</p>
         <h1>Accompagnement au bien vieillir</h1>
         <p class="hero__intro">
-          Je suis <strong>Magda, 58 ans</strong>, accompagnatrice de seniors autonomes à Bayonne, Ondres
-          et Capbreton. Je vous propose de <strong>retrouver du plaisir, de la joie et de recréer du lien</strong>.
+          Je suis <strong>Magda, 58 ans</strong>, accompagnatrice de seniors autonomes. Je vous propose de <strong>retrouver du plaisir, de la joie et de recréer du lien</strong>.
         </p>
         <div class="hero__actions">
           <a class="btn btn--call btn--big" href={contact.phoneHref}>
@@ -100,26 +99,19 @@ const cities = [
       <div class="audience__card">
         <h2>Pour vous</h2>
         <p>
-          Vous avez envie de sortir, de voir du monde, de retrouver le goût des petites choses&nbsp;? Vous
-          vivez à Bayonne, Ondres ou Capbreton et vous aimeriez un peu de compagnie pour une balade ou le
-          marché&nbsp;? <strong>Appelez-moi directement</strong>, nous faisons connaissance tranquillement.
+          Vous avez envie de sortir, de voir du monde, de retrouver le goût des petites choses&nbsp;? Un peu
+          de compagnie pour une balade, le marché ou une expo vous ferait plaisir&nbsp;?
+          {" "}<strong>Appelez-moi directement</strong>, nous faisons connaissance tranquillement.
         </p>
-        <a class="btn btn--call" href={contact.phoneHref}>
-          <PhoneIcon />
-          <span>{contact.phoneDisplay}</span>
-        </a>
       </div>
       <div class="audience__card audience__card--alt">
         <h2>Pour un proche</h2>
         <p>
-          Votre père ou votre mère vit seul(e) et vous ne pouvez pas être présent(e) aussi souvent que vous
-          le voudriez&nbsp;? Je l'accompagne avec douceur et régularité, pour qu'il ou elle garde son
-          autonomie, et vous pouvez souffler. <strong>Parlons-en ensemble</strong>, avec votre parent.
+          Votre père ou votre mère aimerait sortir plus souvent, mais vous ne pouvez pas être là aussi
+          souvent que vous le voudriez&nbsp;? Je lui propose des sorties et des activités qui font du bien&nbsp;:
+          une promenade, le marché, un musée, un bon repas cuisiné ensemble.
+          {" "}<strong>Parlons-en ensemble</strong>, avec votre parent.
         </p>
-        <a class="btn btn--call" href={contact.phoneHref}>
-          <PhoneIcon />
-          <span>{contact.phoneDisplay}</span>
-        </a>
       </div>
     </div>
   </section>
@@ -174,6 +166,7 @@ const cities = [
           <span class="cesu__label">de crédit d'impôt</span>
         </div>
         <div class="cesu__text">
+          <img class="cesu__logo" src="/images/cesu.png" alt="Cesu, un service des Urssaf" width="360" height="153" loading="lazy" />
           <h2>Règlement par CESU accepté</h2>
           <p class="cesu__big">
             Vous pouvez me régler en <strong>Chèque Emploi Service Universel (CESU)</strong>, et vous
@@ -184,10 +177,6 @@ const cities = [
             réellement que <strong>50&nbsp;€</strong>. Le crédit d'impôt s'applique même si vous n'êtes pas
             imposable, dans la limite des plafonds prévus par la loi.
           </p>
-          <a class="btn btn--call" href={contact.phoneHref}>
-            <PhoneIcon />
-            <span>Me poser vos questions</span>
-          </a>
         </div>
       </div>
     </div>
@@ -196,10 +185,10 @@ const cities = [
   <!-- ZONE -->
   <section id="zone" class="section section--pink">
     <div class="container">
-      <h2>J'interviens à Bayonne, Ondres et Capbreton</h2>
+      <h2>Où j'interviens</h2>
       <p class="lead">
-        Je me déplace à domicile sur le sud des Landes et la côte basque. Vous habitez une commune proche ?
-        Appelez-moi, nous verrons ensemble.
+        Entre la côte basque et le sud des Landes. Vous habitez une commune proche&nbsp;? Appelez-moi, nous
+        verrons ensemble.
       </p>
       <ul class="cities" role="list">
         {
@@ -477,6 +466,11 @@ const cities = [
     font-weight: 700;
     font-size: 0.95rem;
     max-width: 8em;
+  }
+  .cesu__logo {
+    width: 9rem;
+    height: auto;
+    margin-bottom: 1.5rem;
   }
   .cesu__big {
     font-size: 1.2rem;

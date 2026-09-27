@@ -70,18 +70,14 @@ const jsonLd = {
       <div class="container site-footer__inner">
         <div>
           <p class="site-footer__brand">Magda · Accompagnement au bien vieillir</p>
-          <p>Accompagnement de seniors autonomes à {site.cities.join(', ')} et alentours.</p>
+          <p>Sorties et activités pour seniors autonomes, entre côte basque et sud des Landes.</p>
         </div>
         <div>
-          <p>
-            <a href={contact.phoneHref}><strong>{contact.phoneDisplay}</strong></a>
-            {contact.email && (
-              <>
-                <br />
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              </>
-            )}
-          </p>
+          {contact.email && (
+            <p>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </p>
+          )}
           <p><a href="/mentions-legales/">Mentions légales</a></p>
         </div>
       </div>
@@ -186,11 +182,8 @@ const jsonLd = {
     .brand__tag {
       display: none;
     }
-    .header-call span {
-      display: none; /* en-tête compact : icône seule, la barre du bas porte le numéro */
-    }
     .header-call {
-      padding: 0.5em 0.8em;
+      display: none; /* sur mobile, la barre du bas porte le numéro */
     }
     .call-bar {
       display: block;
