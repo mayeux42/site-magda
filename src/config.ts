@@ -25,8 +25,8 @@ export const formspreeId = '';
 // Photo de Magda : déposer le fichier dans public/images/ puis indiquer son chemin.
 // Laisser vide pour afficher l'emplacement réservé.
 export const photo = {
-  src: '', // ex. '/images/magda.jpg'
-  alt: 'Magda, accompagnatrice de seniors, souriante',
+  src: '/images/magda.jpg',
+  alt: 'Magda, accompagnatrice de seniors, souriante sous son chapeau de paille au bord de la mer',
 };
 
 export const legal = {

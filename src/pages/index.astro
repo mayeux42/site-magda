@@ -69,7 +69,15 @@ const cities = [
       <figure class="hero__photo">
         {
           photo.src ? (
-            <img src={photo.src} alt={photo.alt} width="560" height="680" />
+            <img
+              src={photo.src}
+              srcset={`${photo.src.replace('.jpg', '-640.jpg')} 640w, ${photo.src} 1000w`}
+              sizes="(max-width: 800px) 17rem, 40vw"
+              alt={photo.alt}
+              width="1000"
+              height="1250"
+              fetchpriority="high"
+            />
           ) : (
             <div class="photo-placeholder" role="img" aria-label="Emplacement pour la photo de Magda">
               <span>Photo de Magda</span>
