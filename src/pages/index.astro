@@ -1,0 +1,534 @@
+---
+import Base from '../layouts/Base.astro';
+import PhoneIcon from '../components/PhoneIcon.astro';
+import { contact, formspreeId, photo } from '../config';
+
+const services = [
+  {
+    title: 'Promenades en bord de mer',
+    text: "Marcher à son rythme, respirer l'air de l'océan, profiter d'un banc au soleil.",
+    icon: 'wave',
+  },
+  {
+    title: 'Sorties au marché',
+    text: 'Choisir ses produits, discuter avec les commerçants, garder ses habitudes.',
+    icon: 'basket',
+  },
+  {
+    title: 'Visites au musée',
+    text: 'Expositions, patrimoine, petites découvertes culturelles près de chez vous.',
+    icon: 'frame',
+  },
+  {
+    title: 'Cuisine de bons légumes',
+    text: 'Préparer ensemble des plats simples, frais et de saison, et le plaisir de les partager.',
+    icon: 'pot',
+  },
+  {
+    title: 'Réagencement du domicile',
+    text: 'Ranger, alléger, repenser les pièces pour un intérieur plus pratique et plus sûr.',
+    icon: 'home',
+  },
+  {
+    title: 'Répit pour les aidants',
+    text: 'Je prends le relais quelques heures pour que vous puissiez souffler, en confiance.',
+    icon: 'heart',
+  },
+];
+
+const cities = [
+  { name: 'Bayonne', text: 'Petit Bayonne, Grand Bayonne, Saint-Esprit et quartiers alentour.' },
+  { name: 'Ondres', text: 'Le bourg, la plage et les communes voisines du sud des Landes.' },
+  { name: 'Capbreton', text: 'Le port, l’estacade, le marché et le front de mer.' },
+];
+---
+
+<Base>
+  <!-- HÉRO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow">Bayonne · Ondres · Capbreton</p>
+        <h1>Accompagnement au bien vieillir</h1>
+        <p class="hero__intro">
+          Je suis <strong>Magda, 58 ans</strong>, accompagnatrice de seniors autonomes à Bayonne, Ondres
+          et Capbreton. Je vous propose de <strong>retrouver du plaisir, de la joie et de recréer du lien</strong>.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--call btn--big" href={contact.phoneHref}>
+            <PhoneIcon />
+            <span>Appeler Magda<br /><span class="btn__sub">{contact.phoneDisplay}</span></span>
+          </a>
+          <a class="btn btn--ghost" href="#services">Découvrir les sorties</a>
+        </div>
+        <p class="hero__cesu">
+          <span class="badge">CESU accepté</span> 50 % de crédit d'impôt sur vos prestations
+        </p>
+      </div>
+
+      <figure class="hero__photo">
+        {
+          photo.src ? (
+            <img src={photo.src} alt={photo.alt} width="560" height="680" />
+          ) : (
+            <div class="photo-placeholder" role="img" aria-label="Emplacement pour la photo de Magda">
+              <span>Photo de Magda</span>
+            </div>
+          )
+        }
+      </figure>
+    </div>
+
+    <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60c180-40 360-40 540 0s360 40 540 0 270-30 360-20v80H0z" fill="#fbe0d0" />
+      <path d="M0 85c200-30 400-30 600 0s400 30 600 0 180-20 240-15v50H0z" fill="#f7d6d6" />
+      <path d="M0 105c240-20 480-20 720 0s480 20 720 0v15H0z" fill="#fff8f0" />
+    </svg>
+  </section>
+
+  <!-- POUR LES PROCHES -->
+  <section class="section family">
+    <div class="container family__inner">
+      <h2>Vous cherchez quelqu'un de confiance pour votre parent&nbsp;?</h2>
+      <p class="lead">
+        Votre père ou votre mère vit seul(e) à Bayonne, Ondres ou Capbreton et vous ne pouvez pas être
+        présent(e) aussi souvent que vous le voudriez ? Je l'accompagne dans les petits bonheurs du
+        quotidien, avec douceur et régularité, pour qu'il ou elle garde son autonomie et le goût des
+        sorties. Appelez-moi : nous en parlons simplement, ensemble.
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section section--tint">
+    <div class="container">
+      <h2>Ce que nous pouvons faire ensemble</h2>
+      <p class="lead">
+        Que diriez-vous d'une promenade en bord de mer, d'aller au marché, au musée, de cuisiner de bons
+        légumes, de réagencer votre domicile et de permettre à vos aidants de se reposer&nbsp;?
+      </p>
+      <ul class="services" role="list">
+        {
+          services.map((s) => (
+            <li class="service">
+              <span class={`service__icon service__icon--${s.icon}`} aria-hidden="true">
+                {s.icon === 'wave' && (
+                  <svg viewBox="0 0 48 48"><path d="M4 30c5-5 10-5 15 0s10 5 15 0 7-4 10-3M4 38c5-5 10-5 15 0s10 5 15 0 7-4 10-3" /><circle cx="34" cy="14" r="6" /></svg>
+                )}
+                {s.icon === 'basket' && (
+                  <svg viewBox="0 0 48 48"><path d="M6 20h36l-4 20H10zM16 20l6-12M32 20l-6-12M18 27v7M24 27v7M30 27v7" /></svg>
+                )}
+                {s.icon === 'frame' && (
+                  <svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="30" rx="2" /><path d="M12 33l9-10 7 7 4-4 5 7" /><circle cx="31" cy="17" r="3" /></svg>
+                )}
+                {s.icon === 'pot' && (
+                  <svg viewBox="0 0 48 48"><path d="M8 22h32v6a12 12 0 0 1-12 12h-8A12 12 0 0 1 8 28zM4 22h4M40 22h4M18 16c0-3 3-3 3-6M26 16c0-3 3-3 3-6" /></svg>
+                )}
+                {s.icon === 'home' && (
+                  <svg viewBox="0 0 48 48"><path d="M6 22L24 8l18 14M11 19v21h26V19M20 40V29h8v11" /></svg>
+                )}
+                {s.icon === 'heart' && (
+                  <svg viewBox="0 0 48 48"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 12-17 22-17 22z" /></svg>
+                )}
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- CESU -->
+  <section id="cesu" class="section">
+    <div class="container">
+      <div class="cesu">
+        <div class="cesu__figure" aria-hidden="true">
+          <span class="cesu__pct">50&nbsp;%</span>
+          <span class="cesu__label">de crédit d'impôt</span>
+        </div>
+        <div class="cesu__text">
+          <h2>Règlement par CESU accepté</h2>
+          <p class="cesu__big">
+            Vous pouvez me régler en <strong>Chèque Emploi Service Universel (CESU)</strong>, et vous
+            bénéficiez de <strong>50 % de crédit d'impôt</strong> sur les sommes versées.
+          </p>
+          <p>
+            Concrètement : pour <strong>100&nbsp;€</strong> d'accompagnement, il ne vous en coûte
+            réellement que <strong>50&nbsp;€</strong>. Le crédit d'impôt s'applique même si vous n'êtes pas
+            imposable, dans la limite des plafonds prévus par la loi.
+          </p>
+          <a class="btn btn--call" href={contact.phoneHref}>
+            <PhoneIcon />
+            <span>Me poser vos questions</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE -->
+  <section id="zone" class="section section--tint">
+    <div class="container">
+      <h2>J'interviens à Bayonne, Ondres et Capbreton</h2>
+      <p class="lead">
+        Je me déplace à domicile sur le sud des Landes et la côte basque. Vous habitez une commune proche ?
+        Appelez-moi, nous verrons ensemble.
+      </p>
+      <ul class="cities" role="list">
+        {
+          cities.map((c) => (
+            <li class="city">
+              <h3>{c.name}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <div class="container contact__inner">
+      <h2>Parlons-en simplement</h2>
+      <p class="lead">
+        Un appel suffit pour faire connaissance, comprendre vos envies et organiser une première sortie.
+      </p>
+
+      <a class="btn btn--call btn--big" href={contact.phoneHref}>
+        <PhoneIcon />
+        <span>Appeler le {contact.phoneDisplay}</span>
+      </a>
+
+      {
+        contact.email && (
+          <p class="contact__mail">
+            Vous préférez écrire ? <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </p>
+        )
+      }
+
+      {
+        formspreeId && (
+          <form class="form" action={`https://formspree.io/f/${formspreeId}`} method="POST">
+            <h3>Ou laissez-moi un message, je vous rappelle</h3>
+            <label>
+              Votre nom
+              <input type="text" name="nom" autocomplete="name" required />
+            </label>
+            <label>
+              Votre téléphone
+              <input type="tel" name="telephone" autocomplete="tel" required />
+            </label>
+            <label>
+              Votre message <span class="optional">(facultatif)</span>
+              <textarea name="message" rows="4" />
+            </label>
+            <button class="btn btn--call" type="submit">Envoyer</button>
+            <p class="form__rgpd">
+              Les informations saisies servent uniquement à vous recontacter au sujet de votre demande.
+              Elles ne sont ni cédées ni utilisées à d'autres fins, et sont supprimées au plus tard un an
+              après notre dernier échange. Vous pouvez y accéder, les rectifier ou les faire effacer en me
+              contactant. Voir les <a href="/mentions-legales/">mentions légales</a>.
+            </p>
+          </form>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eyebrow {
+    display: inline-block;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--coral-dark);
+    background: var(--white);
+    padding: 0.3em 0.9em;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+  }
+
+  /* Héro */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(circle at 78% 30%, rgba(246, 178, 74, 0.35), transparent 45%),
+      linear-gradient(180deg, #fff3e8 0%, #fde9dc 100%);
+    padding-top: clamp(2rem, 6vw, 4.5rem);
+  }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .hero__intro {
+    font-size: 1.2rem;
+    max-width: 32em;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-block: 1.8rem 1.4rem;
+  }
+  .btn--big {
+    font-size: 1.2rem;
+    padding: 0.8em 1.6em;
+    line-height: 1.2;
+  }
+  .btn__sub {
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+  }
+  .hero__cesu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .badge {
+    background: var(--indigo);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 0.25em 0.7em;
+    font-size: 0.9rem;
+  }
+  .hero__photo {
+    margin: 0;
+  }
+  .hero__photo img,
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 200px 200px var(--radius) var(--radius);
+    box-shadow: 0 20px 50px rgba(184, 67, 43, 0.18);
+    border: 6px solid var(--white);
+  }
+  .photo-placeholder {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 50% 38%, #fff 0 18%, transparent 18.5%),
+      linear-gradient(160deg, var(--sun), var(--coral));
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .photo-placeholder span {
+    margin-top: 55%;
+    background: rgba(42, 31, 122, 0.75);
+    padding: 0.3em 0.9em;
+    border-radius: 999px;
+  }
+  .waves {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(50px, 8vw, 110px);
+  }
+
+  /* Proches */
+  .family {
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .family__inner {
+    border-left: 6px solid var(--coral);
+    padding-left: clamp(1rem, 3vw, 2rem);
+  }
+  .family .lead {
+    color: var(--ink);
+    margin-bottom: 0;
+  }
+
+  /* Services */
+  .services {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 1.4rem;
+  }
+  .service {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: 0 4px 16px rgba(120, 60, 40, 0.07);
+  }
+  .service p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .service__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background: var(--peach);
+    margin-bottom: 1rem;
+  }
+  .service__icon svg {
+    width: 2.1rem;
+    height: 2.1rem;
+    fill: none;
+    stroke: var(--coral-dark);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .service__icon--heart,
+  .service__icon--frame {
+    background: var(--rose-soft);
+  }
+  .service__icon--wave,
+  .service__icon--pot {
+    background: #fde7c4;
+  }
+
+  /* CESU */
+  .cesu {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.5rem, 5vw, 3.5rem);
+    align-items: center;
+    background: linear-gradient(135deg, #fff 0%, #fff4e6 100%);
+    border: 3px solid var(--sun);
+    border-radius: 28px;
+    padding: clamp(1.5rem, 5vw, 3rem);
+  }
+  .cesu__figure {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    width: clamp(10rem, 22vw, 13rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--coral-dark);
+    color: var(--white);
+    box-shadow: 0 0 0 10px var(--peach);
+    align-content: center;
+  }
+  .cesu__pct {
+    font-family: var(--font-title);
+    font-size: clamp(2.8rem, 7vw, 3.8rem);
+    line-height: 1;
+  }
+  .cesu__label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    max-width: 8em;
+  }
+  .cesu__big {
+    font-size: 1.2rem;
+  }
+
+  /* Villes */
+  .cities {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.2rem;
+  }
+  .city {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+    border-top: 6px solid var(--coral);
+  }
+  .city:nth-child(2) {
+    border-top-color: var(--sun);
+  }
+  .city:nth-child(3) {
+    border-top-color: #e38aa0;
+  }
+  .city h3 {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 0.3em;
+  }
+  .city p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  /* Contact */
+  .contact {
+    text-align: center;
+    background: linear-gradient(180deg, var(--cream) 0%, #fde6d6 100%);
+  }
+  .contact .lead {
+    margin-inline: auto;
+    margin-bottom: 1.8rem;
+  }
+  .contact__mail {
+    margin-top: 1.4rem;
+  }
+  .form {
+    max-width: 34rem;
+    margin: 2.5rem auto 0;
+    text-align: left;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: clamp(1.3rem, 4vw, 2rem);
+    display: grid;
+    gap: 1rem;
+  }
+  .form label {
+    display: grid;
+    gap: 0.3rem;
+    font-weight: 700;
+  }
+  .form input,
+  .form textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 0.7em 0.8em;
+    border: 2px solid #d9c4b8;
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .form__rgpd {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 800px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+    .hero__photo {
+      order: -1;
+      max-width: 17rem;
+      margin-inline: auto;
+    }
+    .cesu {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+  }
+</style>
