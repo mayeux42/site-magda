@@ -52,15 +52,13 @@ const jsonLd = {
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="/">
-          <span class="brand__name">Magda</span>
-          <span class="brand__tag">Accompagnement au bien vieillir</span>
+          <img src="/images/logo.png" alt="Accompagnement au bien vieillir, accueil" width="479" height="417" />
         </a>
         <div class="header-right">
           <a class="btn btn--call header-call" href={contact.phoneHref}>
             <PhoneIcon />
             <span>{contact.phoneDisplay}</span>
           </a>
-          <img class="header-logo" src="/images/logo-fleur.png" alt="" width="200" height="180" />
         </div>
       </div>
     </header>
@@ -91,7 +89,7 @@ const jsonLd = {
     <div class="call-bar">
       <a class="btn btn--call" href={contact.phoneHref}>
         <PhoneIcon />
-        <span>Appeler Magda · {contact.phoneDisplay}</span>
+        <span><span class="visually-hidden">Appeler Magda au </span>{contact.phoneDisplay}</span>
       </a>
     </div>
   </body>
@@ -128,31 +126,17 @@ const jsonLd = {
     padding-block: 0.7rem;
   }
   .brand {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    line-height: 1.15;
+    display: block;
+    line-height: 0;
   }
-  .brand__name {
-    font-family: var(--font-title);
-    font-weight: 600;
-    font-size: 1.5rem;
-    color: var(--indigo);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .brand__tag {
-    font-size: 0.8rem;
-    color: var(--ink-soft);
+  .brand img {
+    height: 5.4rem;
+    width: auto;
   }
   .header-right {
     display: flex;
     align-items: center;
     gap: 1rem;
-  }
-  .header-logo {
-    width: 3.2rem;
-    height: auto;
   }
   .header-call {
     min-height: 2.6rem;
@@ -191,19 +175,10 @@ const jsonLd = {
   }
 
   @media (max-width: 640px) {
-    .brand__tag {
-      display: none;
+    .brand img {
+      height: 4.2rem;
     }
-    .header-right {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .header-logo {
-    width: 3.2rem;
-    height: auto;
-  }
-  .header-call {
+    .header-call {
       display: none; /* sur mobile, la barre du bas porte le numéro */
     }
     .call-bar {
@@ -216,6 +191,8 @@ const jsonLd = {
       border-top: 1px solid var(--peach);
     }
     .call-bar .btn {
+      white-space: nowrap;
+      font-size: 1.15rem;
       width: 100%;
       justify-content: center;
     }
