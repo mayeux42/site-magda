@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, formspreeId, legal } from '../config';
+---
+
+<Base
+  title="Mentions légales | Magda, accompagnement seniors Bayonne Ondres Capbreton"
+  description="Mentions légales du site de Magda, accompagnement au bien vieillir à Bayonne, Ondres et Capbreton."
+>
+  <section class="section">
+    <div class="container legal">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditrice du site</h2>
+      <p>
+        {legal.fullName}<br />
+        {legal.status}<br />
+        SIRET : {legal.siret}<br />
+        {legal.sapDeclaration && <>Déclaration Services à la personne n° {legal.sapDeclaration}<br /></>}
+        {legal.address}<br />
+        Téléphone : <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+        {contact.email && <><br />E-mail : <a href={`mailto:${contact.email}`}>{contact.email}</a></>}
+      </p>
+      <p>Directrice de la publication : {legal.fullName}.</p>
+
+      <h2>Hébergement</h2>
+      <p>
+        {legal.host.name}<br />
+        {legal.host.address}<br />
+        <a href={legal.host.website}>{legal.host.website}</a>
+      </p>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Ce site n'utilise ni cookie de mesure d'audience, ni traceur publicitaire. Les polices de
+        caractères sont hébergées sur le site lui-même : aucune donnée n'est transmise à un service tiers
+        lors de votre visite.
+      </p>
+      {
+        formspreeId && (
+          <p>
+            Le formulaire de contact est traité par le service Formspree. Les informations saisies (nom,
+            téléphone, message) servent uniquement à vous recontacter au sujet de votre demande. Elles ne
+            sont ni cédées ni utilisées à d'autres fins, et sont supprimées au plus tard un an après notre
+            dernier échange.
+          </p>
+        )
+      }
+      <p>
+        Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et
+        Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur les
+        données vous concernant. Pour l'exercer, contactez-moi au{' '}
+        <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+        {contact.email && <> ou à <a href={`mailto:${contact.email}`}>{contact.email}</a></>}. Vous pouvez
+        également adresser une réclamation à la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).
+      </p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        Les textes et photographies de ce site sont la propriété de {legal.fullName}, sauf mention
+        contraire. Toute reproduction sans autorisation est interdite.
+      </p>
+
+      <p><a href="/">← Retour à l'accueil</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal {
+    max-width: 46rem;
+  }
+  .legal h2 {
+    font-size: 1.4rem;
+    margin-top: 2rem;
+  }
+</style>
