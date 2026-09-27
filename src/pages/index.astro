@@ -51,7 +51,7 @@ const cities = [
         <p class="eyebrow">Bayonne · Ondres · Capbreton</p>
         <h1>Accompagnement au bien vieillir</h1>
         <p class="hero__intro">
-          Je suis <strong>Magda, 58 ans</strong>, accompagnatrice de seniors autonomes. Je vous propose de <strong>retrouver du plaisir, de la joie et de recréer du lien</strong>.
+          Je suis <strong>Magda, 58&nbsp;ans</strong>, accompagnatrice de seniors autonomes. Je vous propose de <strong>retrouver du plaisir, de la joie et de recréer du lien</strong>.
         </p>
         <div class="hero__actions">
           <a class="btn btn--call btn--big" href={contact.phoneHref} data-cta>
@@ -71,7 +71,7 @@ const cities = [
             <img
               src={photo.src}
               srcset={`${photo.src.replace('.jpg', '-640.jpg')} 640w, ${photo.src} 1000w`}
-              sizes="(max-width: 640px) 10rem, (max-width: 800px) 17rem, 40vw"
+              sizes="(max-width: 640px) 9rem, (max-width: 800px) 17rem, 40vw"
               alt={photo.alt}
               width="1000"
               height="1250"
@@ -583,27 +583,58 @@ const cities = [
     .hero {
       padding-top: 1.2rem;
     }
+    /* Ordre : villes, titre, puis photo et présentation côte à côte, puis les actions */
     .hero__inner {
-      gap: 1rem;
+      grid-template-columns: clamp(6.5rem, 32vw, 8.5rem) 1fr;
+      grid-template-areas:
+        'eyebrow eyebrow'
+        'title title'
+        'photo intro'
+        'actions actions'
+        'cesu cesu';
+      gap: 0 1rem;
+      align-items: center;
       padding-bottom: 3.5rem;
     }
+    .hero__text {
+      display: contents;
+    }
+    .eyebrow {
+      grid-area: eyebrow;
+      justify-self: start;
+      font-size: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+    .hero h1 {
+      grid-area: title;
+      margin-bottom: 1.1rem;
+    }
     .hero__photo {
-      max-width: 10rem;
+      grid-area: photo;
+      order: 0;
+      max-width: none;
+      margin: 0;
     }
     .hero__photo img,
     .photo-placeholder {
       border-width: 4px;
+      border-radius: 999px 999px 14px 14px;
       box-shadow: 0 10px 28px rgba(179, 40, 92, 0.2);
     }
-    .eyebrow {
-      font-size: 0.75rem;
-      margin-bottom: 0.8rem;
-    }
     .hero__intro {
-      font-size: 1.05rem;
+      grid-area: intro;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin: 0;
     }
     .hero__actions {
-      margin-block: 1.2rem 1rem;
+      grid-area: actions;
+      margin-block: 2rem 1.8rem;
+    }
+    .hero__cesu {
+      grid-area: cesu;
+      gap: 0.7rem;
+      line-height: 1.5;
     }
     .btn--big {
       width: 100%;
