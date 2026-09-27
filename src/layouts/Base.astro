@@ -35,7 +35,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <meta name="theme-color" content="#fff8f0" />
 
     <meta property="og:type" content="website" />
@@ -55,10 +55,13 @@ const jsonLd = {
           <span class="brand__name">Magda</span>
           <span class="brand__tag">Accompagnement au bien vieillir</span>
         </a>
-        <a class="btn btn--call header-call" href={contact.phoneHref}>
-          <PhoneIcon />
-          <span>{contact.phoneDisplay}</span>
-        </a>
+        <div class="header-right">
+          <a class="btn btn--call header-call" href={contact.phoneHref}>
+            <PhoneIcon />
+            <span>{contact.phoneDisplay}</span>
+          </a>
+          <img class="header-logo" src="/images/logo-fleur.png" alt="" width="200" height="180" />
+        </div>
       </div>
     </header>
 
@@ -142,6 +145,15 @@ const jsonLd = {
     font-size: 0.8rem;
     color: var(--ink-soft);
   }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .header-logo {
+    width: 3.2rem;
+    height: auto;
+  }
   .header-call {
     min-height: 2.6rem;
     padding: 0.5em 1.1em;
@@ -182,7 +194,16 @@ const jsonLd = {
     .brand__tag {
       display: none;
     }
-    .header-call {
+    .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .header-logo {
+    width: 3.2rem;
+    height: auto;
+  }
+  .header-call {
       display: none; /* sur mobile, la barre du bas porte le numéro */
     }
     .call-bar {
