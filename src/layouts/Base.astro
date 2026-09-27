@@ -92,6 +92,19 @@ const jsonLd = {
         <span><span class="visually-hidden">Appeler Magda au </span>{contact.phoneDisplay}</span>
       </a>
     </div>
+    <script>
+      // La barre d'appel du bas ne s'affiche que lorsqu'aucun autre bouton d'appel n'est visible.
+      const bar = document.querySelector('.call-bar');
+      const ctas = document.querySelectorAll('[data-cta]');
+      if (bar && ctas.length && 'IntersectionObserver' in window) {
+        const visible = new Set<Element>();
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+          bar.classList.toggle('call-bar--hidden', visible.size > 0);
+        });
+        ctas.forEach((c) => io.observe(c));
+      }
+    </script>
   </body>
 </html>
 
@@ -189,6 +202,12 @@ const jsonLd = {
       padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom, 0px));
       background: rgba(255, 248, 240, 0.96);
       border-top: 1px solid var(--peach);
+    }
+    .call-bar {
+      transition: transform 0.25s ease;
+    }
+    .call-bar--hidden {
+      transform: translateY(110%);
     }
     .call-bar .btn {
       white-space: nowrap;

@@ -37,6 +37,8 @@
 
 html {
   font-size: 125%; /* 20px de base : lisibilité seniors */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
 }
@@ -175,6 +177,21 @@ textarea:focus-visible {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 112.5%; /* 18px sur téléphone : lisible sans allonger la page à l'excès */
+  }
+  .section {
+    padding-block: 2.6rem;
+  }
+  .lead {
+    font-size: 1.05rem;
+  }
+  .hide-mobile {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
