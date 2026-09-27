@@ -80,22 +80,39 @@ const cities = [
     </div>
 
     <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 60c180-40 360-40 540 0s360 40 540 0 270-30 360-20v80H0z" fill="#fbe0d0" />
-      <path d="M0 85c200-30 400-30 600 0s400 30 600 0 180-20 240-15v50H0z" fill="#f7d6d6" />
+      <path d="M0 60c180-40 360-40 540 0s360 40 540 0 270-30 360-20v80H0z" fill="#f7b6c8" />
+      <path d="M0 85c200-30 400-30 600 0s400 30 600 0 180-20 240-15v50H0z" fill="#f48fb0" />
       <path d="M0 105c240-20 480-20 720 0s480 20 720 0v15H0z" fill="#fff8f0" />
     </svg>
   </section>
 
-  <!-- POUR LES PROCHES -->
-  <section class="section family">
-    <div class="container family__inner">
-      <h2>Vous cherchez quelqu'un de confiance pour votre parent&nbsp;?</h2>
-      <p class="lead">
-        Votre père ou votre mère vit seul(e) à Bayonne, Ondres ou Capbreton et vous ne pouvez pas être
-        présent(e) aussi souvent que vous le voudriez ? Je l'accompagne dans les petits bonheurs du
-        quotidien, avec douceur et régularité, pour qu'il ou elle garde son autonomie et le goût des
-        sorties. Appelez-moi : nous en parlons simplement, ensemble.
-      </p>
+  <!-- POUR VOUS OU POUR UN PROCHE -->
+  <section class="section audience">
+    <div class="container audience__grid">
+      <div class="audience__card">
+        <h2>Pour vous</h2>
+        <p>
+          Vous avez envie de sortir, de voir du monde, de retrouver le goût des petites choses&nbsp;? Vous
+          vivez à Bayonne, Ondres ou Capbreton et vous aimeriez un peu de compagnie pour une balade ou le
+          marché&nbsp;? <strong>Appelez-moi directement</strong>, nous faisons connaissance tranquillement.
+        </p>
+        <a class="btn btn--call" href={contact.phoneHref}>
+          <PhoneIcon />
+          <span>{contact.phoneDisplay}</span>
+        </a>
+      </div>
+      <div class="audience__card audience__card--alt">
+        <h2>Pour un proche</h2>
+        <p>
+          Votre père ou votre mère vit seul(e) et vous ne pouvez pas être présent(e) aussi souvent que vous
+          le voudriez&nbsp;? Je l'accompagne avec douceur et régularité, pour qu'il ou elle garde son
+          autonomie, et vous pouvez souffler. <strong>Parlons-en ensemble</strong>, avec votre parent.
+        </p>
+        <a class="btn btn--call" href={contact.phoneHref}>
+          <PhoneIcon />
+          <span>{contact.phoneDisplay}</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -169,7 +186,7 @@ const cities = [
   </section>
 
   <!-- ZONE -->
-  <section id="zone" class="section section--tint">
+  <section id="zone" class="section section--pink">
     <div class="container">
       <h2>J'interviens à Bayonne, Ondres et Capbreton</h2>
       <p class="lead">
@@ -247,7 +264,7 @@ const cities = [
     letter-spacing: 0.06em;
     text-transform: uppercase;
     font-size: 0.85rem;
-    color: var(--coral-dark);
+    color: var(--pink-dark);
     background: var(--white);
     padding: 0.3em 0.9em;
     border-radius: 999px;
@@ -258,8 +275,9 @@ const cities = [
   .hero {
     position: relative;
     background:
-      radial-gradient(circle at 78% 30%, rgba(246, 178, 74, 0.35), transparent 45%),
-      linear-gradient(180deg, #fff3e8 0%, #fde9dc 100%);
+      radial-gradient(circle at 78% 30%, rgba(246, 178, 74, 0.38), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(236, 91, 141, 0.16), transparent 40%),
+      linear-gradient(180deg, #ffeee6 0%, #fde0e3 100%);
     padding-top: clamp(2rem, 6vw, 4.5rem);
   }
   .hero__inner {
@@ -312,8 +330,9 @@ const cities = [
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: 50% 35%;
     border-radius: 200px 200px var(--radius) var(--radius);
-    box-shadow: 0 20px 50px rgba(184, 67, 43, 0.18);
+    box-shadow: 0 20px 50px rgba(179, 40, 92, 0.2);
     border: 6px solid var(--white);
   }
   .photo-placeholder {
@@ -321,7 +340,7 @@ const cities = [
     place-items: center;
     background:
       radial-gradient(circle at 50% 38%, #fff 0 18%, transparent 18.5%),
-      linear-gradient(160deg, var(--sun), var(--coral));
+      linear-gradient(160deg, var(--sun), var(--pink));
     color: var(--white);
     font-weight: 700;
     font-size: 1.1rem;
@@ -341,17 +360,31 @@ const cities = [
     height: clamp(50px, 8vw, 110px);
   }
 
-  /* Proches */
-  .family {
+  /* Pour vous / pour un proche */
+  .audience {
     padding-top: clamp(1.5rem, 4vw, 2.5rem);
   }
-  .family__inner {
-    border-left: 6px solid var(--coral);
-    padding-left: clamp(1rem, 3vw, 2rem);
+  .audience__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 1.4rem;
   }
-  .family .lead {
-    color: var(--ink);
-    margin-bottom: 0;
+  .audience__card {
+    background: #fff4ea;
+    border-left: 6px solid var(--coral);
+    border-radius: var(--radius);
+    padding: clamp(1.4rem, 4vw, 2.2rem);
+  }
+  .audience__card--alt {
+    background: var(--pink-mist);
+    border-left-color: var(--pink);
+  }
+  .audience__card h2 {
+    margin-bottom: 0.4em;
+  }
+  .audience__card p {
+    font-size: 1.1rem;
+    margin-bottom: 1.3rem;
   }
 
   /* Services */
@@ -393,7 +426,11 @@ const cities = [
   }
   .service__icon--heart,
   .service__icon--frame {
-    background: var(--rose-soft);
+    background: var(--pink-soft);
+  }
+  .service__icon--heart svg,
+  .service__icon--frame svg {
+    stroke: var(--pink-dark);
   }
   .service__icon--wave,
   .service__icon--pot {
@@ -420,7 +457,7 @@ const cities = [
     border-radius: 50%;
     background: var(--coral-dark);
     color: var(--white);
-    box-shadow: 0 0 0 10px var(--peach);
+    box-shadow: 0 0 0 10px var(--pink-soft);
     align-content: center;
   }
   .cesu__pct {
@@ -456,7 +493,7 @@ const cities = [
     border-top-color: var(--sun);
   }
   .city:nth-child(3) {
-    border-top-color: #e38aa0;
+    border-top-color: var(--pink);
   }
   .city h3 {
     font-family: var(--font-title);
@@ -472,7 +509,7 @@ const cities = [
   /* Contact */
   .contact {
     text-align: center;
-    background: linear-gradient(180deg, var(--cream) 0%, #fde6d6 100%);
+    background: linear-gradient(180deg, var(--cream) 0%, var(--pink-soft) 100%);
   }
   .contact .lead {
     margin-inline: auto;

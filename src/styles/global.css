@@ -12,6 +12,10 @@
   --sun: #f6b24a;
   --coral: #e0674c;
   --coral-dark: #b8432b; /* boutons : contraste AA avec du blanc */
+  --pink: #ec5b8d; /* le rose des vagues du flyer */
+  --pink-dark: #b3285c; /* rose lisible sur fond clair */
+  --pink-soft: #fcdbe5;
+  --pink-mist: #fff0f3;
   --indigo: #2a1f7a; /* titres, clin d'œil au flyer */
   --ink: #241a17;
   --ink-soft: #4a3a34;
@@ -109,6 +113,10 @@ textarea:focus-visible {
 
 .section--tint {
   background: var(--cream-deep);
+}
+
+.section--pink {
+  background: var(--pink-mist);
 }
 
 .lead {
