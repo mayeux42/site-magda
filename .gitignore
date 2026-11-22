@@ -7,3 +7,5 @@ dist/
 npm-debug.log*
 .claude/
 _sources/
+.taste-skill/
+.playwright-cli/

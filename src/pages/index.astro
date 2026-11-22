@@ -1,197 +1,315 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
 import { contact, formspreeId, photo } from '../config';
+import { photos } from '../photos';
+import { url } from '../lib/url';
 
-const services = [
+const photoSrc = url(photo.src);
+const photoSmall = url(photo.src.replace('.jpg', '-640.jpg'));
+
+const sorties = [
   {
     title: 'Promenades en bord de mer',
-    text: "Marcher à son rythme, respirer l'air de l'océan, profiter d'un banc au soleil.",
-    icon: 'wave',
+    text: "Marcher à son rythme, respirer l'air de l'océan, s'arrêter sur un banc au soleil.",
+    img: photos.promenadeCoucher,
+    alt: 'Le soleil orange se couche sur l’océan, des surfeurs attendent la vague',
   },
   {
     title: 'Sorties au marché',
     text: 'Choisir ses produits, discuter avec les commerçants, garder ses habitudes.',
-    icon: 'basket',
+    img: photos.marcheBayonne,
+    alt: 'Le marché de Bayonne au bord de la Nive, ses étals colorés et les maisons du Petit Bayonne',
   },
   {
     title: 'Visites au musée',
-    text: 'Expositions, patrimoine, petites découvertes culturelles près de chez vous.',
-    icon: 'frame',
+    text: "Expositions, patrimoine, petites découvertes. J'ai étudié l'histoire de l'art : j'aime la raconter.",
+    img: photos.museeBasque,
+    alt: 'Une salle du Musée basque de Bayonne, avec des tableaux et un parquet en bois',
   },
   {
     title: 'Cuisine de bons légumes',
     text: 'Préparer ensemble des plats simples, frais et de saison, et le plaisir de les partager.',
-    icon: 'pot',
+    img: photos.panierLegumes,
+    alt: 'Un panier en osier rempli de courgettes, posé dans l’herbe',
   },
   {
     title: 'Réagencement du domicile',
-    text: 'Ranger, alléger, repenser les pièces pour un intérieur plus pratique et plus sûr.',
-    icon: 'home',
-  },
-  {
-    title: 'Répit pour les aidants',
-    text: 'Pendant que nous partons en sortie, les proches qui aident au quotidien peuvent souffler.',
-    icon: 'heart',
+    text: 'Ranger, alléger, repenser les pièces pour un intérieur plus pratique et plus sûr. Je suis formée à la décoration d’intérieur.',
+    img: photos.domicileSalon,
+    alt: 'Un salon clair et épuré, avec un canapé blanc, du bois naturel et une plante verte',
   },
 ];
 
-const cities = [
-  { name: 'Bayonne', text: 'Petit Bayonne, Grand Bayonne, Saint-Esprit et quartiers alentour.' },
-  { name: 'Ondres', text: 'Le bourg, la plage et les communes voisines du sud des Landes.' },
-  { name: 'Capbreton', text: 'Le port, l’estacade, le marché et le front de mer.' },
+const etapes = [
+  {
+    title: 'Vous m’appelez',
+    text: 'Vous, ou un proche. Nous parlons de vos envies, de vos habitudes et de vos disponibilités.',
+  },
+  {
+    title: 'Nous faisons connaissance',
+    text: 'Je viens vous rencontrer chez vous, avec votre proche si vous le souhaitez.',
+  },
+  {
+    title: 'Nous sortons ensemble',
+    text: 'Une fois par semaine ou plus souvent : au rythme qui vous convient, et selon la météo.',
+  },
+];
+
+const villes = [
+  {
+    name: 'Bayonne',
+    text: 'Petit et Grand Bayonne, Saint-Esprit, les quais de la Nive.',
+    img: photos.bayonneQuais,
+    alt: 'Les maisons à colombages des quais de la Nive et les flèches de la cathédrale, à Bayonne',
+  },
+  {
+    name: 'Capbreton',
+    text: 'Le port, l’estacade, le marché et le front de mer.',
+    img: photos.capbretonPhare,
+    alt: 'Le phare et l’estacade de Capbreton, face aux vagues',
+  },
+  {
+    name: 'Ondres',
+    text: 'Le bourg, la plage et les communes voisines du sud des Landes.',
+    img: photos.ondresOcean,
+    alt: 'Des planches de surf « Ondres Océan » devant la plage et l’océan',
+  },
 ];
 ---
 
 <Base>
-  <!-- HÉRO -->
+  <!-- HÉRO : grande photo arrondie (Calmea) et carte de présentation flottante (Oriim) -->
   <section class="hero">
-    <div class="container hero__inner">
-      <div class="hero__text">
-        <p class="eyebrow">Bayonne · Ondres · Capbreton</p>
-        <h1>Accompagnement au bien vieillir</h1>
-        <p class="hero__intro">
-          Je suis <strong>Magda, 58&nbsp;ans</strong>, accompagnatrice de seniors autonomes. Je vous propose de <strong>retrouver du plaisir, de la joie et de recréer du lien</strong>.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--call btn--big" href={contact.phoneHref} data-cta>
-            <PhoneIcon />
-            <span>Appeler Magda<br /><span class="btn__sub">{contact.phoneDisplay}</span></span>
-          </a>
-          <a class="btn btn--ghost hide-mobile" href="#services">Découvrir les sorties</a>
+    <div class="container">
+      <div class="hero__panel">
+        <Image
+          class="hero__img"
+          src={photos.heroEstacade}
+          widths={[800, 1280, 1920]}
+          sizes="(max-width: 1240px) 100vw, 1240px"
+          alt="L’estacade de Capbreton au coucher du soleil, la mer calme et dorée"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero__text" data-reveal>
+          <h1>Des sorties qui font du bien</h1>
+          <p class="hero__intro">
+            Je m’appelle Magda. J’accompagne les seniors autonomes à Bayonne, Ondres et Capbreton&nbsp;:
+            promenades, marché, musée, cuisine, à votre rythme.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--call btn--big" href={contact.phoneHref} data-cta>
+              <PhoneIcon />
+              <span>Appeler Magda<span class="hero__sep"> · </span><span class="hero__num">{contact.phoneDisplay}</span></span>
+            </a>
+          </div>
         </div>
-        <p class="hero__cesu">
-          <span class="badge">CESU accepté</span> 50 % de crédit d'impôt sur vos prestations
-        </p>
       </div>
 
-      <figure class="hero__photo">
-        {
-          photo.src ? (
-            <img
-              src={photo.src}
-              srcset={`${photo.src.replace('.jpg', '-640.jpg')} 640w, ${photo.src} 1000w`}
-              sizes="(max-width: 640px) 9rem, (max-width: 800px) 17rem, 40vw"
-              alt={photo.alt}
-              width="1000"
-              height="1250"
-              fetchpriority="high"
-            />
-          ) : (
-            <div class="photo-placeholder" role="img" aria-label="Emplacement pour la photo de Magda">
-              <span>Photo de Magda</span>
-            </div>
-          )
-        }
-      </figure>
+      <aside class="hero__card" aria-label="Présentation">
+        <img
+          src={photoSmall}
+          alt="Magda, souriante sous son chapeau de paille"
+          width="640"
+          height="800"
+        />
+        <div>
+          <p class="hero__card-name">Avec Magda</p>
+          <p class="hero__card-role">Ancienne infirmière diplômée d’État</p>
+          <p class="hero__card-cesu">CESU · 50&nbsp;% de crédit d’impôt</p>
+        </div>
+      </aside>
     </div>
-
-    <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 60c180-40 360-40 540 0s360 40 540 0 270-30 360-20v80H0z" fill="#f7b6c8" />
-      <path d="M0 85c200-30 400-30 600 0s400 30 600 0 180-20 240-15v50H0z" fill="#f48fb0" />
-      <path d="M0 105c240-20 480-20 720 0s480 20 720 0v15H0z" fill="#fff8f0" />
-    </svg>
   </section>
 
-  <!-- POUR VOUS OU POUR UN PROCHE -->
+  <!-- POUR VOUS / POUR UN PROCHE : papier, beaucoup d'air (Eriro) -->
   <section class="section audience">
     <div class="container audience__grid">
-      <div class="audience__card">
-        <h2>Pour vous</h2>
-        <p>
-          Vous avez envie de sortir, de voir du monde, de retrouver le goût des petites choses&nbsp;? Un peu
-          de compagnie pour une balade, le marché ou une expo vous ferait plaisir&nbsp;?
-          {" "}<strong>Appelez-moi directement</strong>, nous faisons connaissance tranquillement.
+      <div data-reveal>
+        <h2>Pour vous, ou pour un parent</h2>
+        <p class="audience__statement">
+          Un peu de compagnie pour une balade, le marché ou une expo, et le plaisir de retrouver les petites
+          choses.
         </p>
       </div>
-      <div class="audience__card audience__card--alt">
-        <h2>Pour un proche</h2>
-        <p>
-          Votre père ou votre mère aimerait sortir plus souvent, mais vous ne pouvez pas être là aussi
-          souvent que vous le voudriez&nbsp;? Je lui propose des sorties et des activités qui font du bien&nbsp;:
-          une promenade, le marché, un musée, un bon repas cuisiné ensemble.
-          {" "}<strong>Parlons-en ensemble</strong>, avec votre parent.
-        </p>
+      <div class="audience__cols" data-reveal>
+        <div>
+          <h3>Pour vous</h3>
+          <p>
+            Vous avez envie de sortir, de voir du monde, de retrouver le goût des petites choses&nbsp;?
+            <strong>Appelez-moi directement</strong>, nous faisons connaissance tranquillement.
+          </p>
+        </div>
+        <div>
+          <h3>Pour un proche</h3>
+          <p>
+            Votre père ou votre mère aimerait sortir plus souvent, mais vous ne pouvez pas être là aussi
+            souvent que vous le voudriez&nbsp;? <strong>Parlons-en ensemble</strong>, avec votre parent.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services" class="section section--tint">
+  <!-- LES SORTIES : panneaux photo arrondis (Calmea) -->
+  <section id="sorties" class="section sorties">
     <div class="container">
-      <h2>Ce que nous pouvons faire ensemble</h2>
-      <ul class="services" role="list">
+      <div class="sorties__head" data-reveal>
+        <h2>Ce que nous faisons ensemble</h2>
+        <p class="lead">Des sorties simples, choisies avec vous, près de chez vous.</p>
+      </div>
+      <ul class="sorties__list" role="list" data-reveal>
         {
-          services.map((s) => (
-            <li class="service">
-              <span class={`service__icon service__icon--${s.icon}`} aria-hidden="true">
-                {s.icon === 'wave' && (
-                  <svg viewBox="0 0 48 48"><path d="M4 30c5-5 10-5 15 0s10 5 15 0 7-4 10-3M4 38c5-5 10-5 15 0s10 5 15 0 7-4 10-3" /><circle cx="34" cy="14" r="6" /></svg>
-                )}
-                {s.icon === 'basket' && (
-                  <svg viewBox="0 0 48 48"><path d="M6 20h36l-4 20H10zM16 20l6-12M32 20l-6-12M18 27v7M24 27v7M30 27v7" /></svg>
-                )}
-                {s.icon === 'frame' && (
-                  <svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="30" rx="2" /><path d="M12 33l9-10 7 7 4-4 5 7" /><circle cx="31" cy="17" r="3" /></svg>
-                )}
-                {s.icon === 'pot' && (
-                  <svg viewBox="0 0 48 48"><path d="M8 22h32v6a12 12 0 0 1-12 12h-8A12 12 0 0 1 8 28zM4 22h4M40 22h4M18 16c0-3 3-3 3-6M26 16c0-3 3-3 3-6" /></svg>
-                )}
-                {s.icon === 'home' && (
-                  <svg viewBox="0 0 48 48"><path d="M6 22L24 8l18 14M11 19v21h26V19M20 40V29h8v11" /></svg>
-                )}
-                {s.icon === 'heart' && (
-                  <svg viewBox="0 0 48 48"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 12-17 22-17 22z" /></svg>
-                )}
-              </span>
+          sorties.map((s) => (
+            <li class="sortie">
+              <div class="sortie__frame">
+                <Image src={s.img} widths={[400, 700]} sizes="(max-width: 640px) 90vw, (max-width: 1100px) 32vw, 240px" alt={s.alt} />
+              </div>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </li>
           ))
         }
       </ul>
-    </div>
-  </section>
 
-  <!-- CESU -->
-  <section id="cesu" class="section">
-    <div class="container">
-      <div class="cesu">
-        <div class="cesu__figure" aria-hidden="true">
-          <span class="cesu__pct">50&nbsp;%</span>
-          <span class="cesu__label">de crédit d'impôt</span>
-        </div>
-        <div class="cesu__text">
-          <img class="cesu__logo" src="/images/cesu.png" alt="Cesu, un service des Urssaf" width="360" height="153" loading="lazy" />
-          <h2>Règlement par CESU accepté</h2>
-          <p class="cesu__big">
-            Vous pouvez me régler en <strong>Chèque Emploi Service Universel (CESU)</strong>, et vous
-            bénéficiez de <strong>50 % de crédit d'impôt</strong> sur les sommes versées.
-          </p>
+      <div class="repit" data-reveal>
+        <img
+          class="repit__illus"
+          src={url('/images/illustration.png')}
+          alt="Une accompagnatrice et une dame âgée qui se sourient, au soleil"
+          width="454"
+          height="354"
+          loading="lazy"
+        />
+        <div class="repit__text">
+          <h3>Du répit pour les aidants</h3>
           <p>
-            Concrètement : pour <strong>100&nbsp;€</strong> d'accompagnement, il ne vous en coûte
-            réellement que <strong>50&nbsp;€</strong>. Le crédit d'impôt s'applique même si vous n'êtes pas
-            imposable, dans la limite des plafonds prévus par la loi.
+            Vous aidez votre parent au quotidien&nbsp;? Pendant nos sorties, vous pouvez prendre du temps
+            pour vous, l’esprit tranquille&nbsp;: il est en bonne compagnie.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ZONE -->
-  <section id="zone" class="section section--pink">
+  <!-- MAGDA : section sombre et chaude, photo ronde (FullBalance) -->
+  <section id="magda" class="section magda">
+    <div class="container magda__grid">
+      <figure class="magda__photo" data-reveal>
+        <img
+          src={photoSrc}
+          srcset={`${photoSmall} 640w, ${photoSrc} 1000w`}
+          sizes="(max-width: 800px) 70vw, 440px"
+          alt={photo.alt}
+          width="1000"
+          height="1250"
+          loading="lazy"
+        />
+      </figure>
+      <div class="magda__text" data-reveal>
+        <h2>Une ancienne infirmière à vos côtés</h2>
+        <p>
+          Je m’appelle Magda, j’ai 58&nbsp;ans et je suis basque&nbsp;: je connais bien la région, ses
+          marchés et ses petits coins tranquilles. Pendant dix-huit ans, j’ai été infirmière. J’en ai gardé
+          l’écoute, le calme et l’œil attentif.
+        </p>
+        <p>
+          J’ai aussi étudié l’histoire de l’art et la décoration d’intérieur. Aujourd’hui, je mets tout cela
+          au service de nos sorties. Je ne fais pas de soins&nbsp;: je vous accompagne pour les bons moments.
+        </p>
+        <dl class="magda__facts">
+          <div>
+            <dt>Infirmière diplômée d’État</dt>
+            <dd>AP-HP, 1996</dd>
+          </div>
+          <div>
+            <dt>Histoire de l’art</dt>
+            <dd>Licence, université de Toulouse</dd>
+          </div>
+          <div>
+            <dt>Décoration d’intérieur</dt>
+            <dd>Studio des Arts Déco, Paris</dd>
+          </div>
+          <div>
+            <dt>Langues</dt>
+            <dd>Anglais et espagnol</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA SE PASSE : trois étapes posées sur une vague, comme celles du logo -->
+  <section class="section etapes">
     <div class="container">
-      <h2>Où j'interviens</h2>
-      <p class="lead">
-        Entre la côte basque et le sud des Landes. Vous habitez une commune proche&nbsp;? Appelez-moi, nous
-        verrons ensemble.
-      </p>
-      <ul class="cities" role="list">
+      <div class="etapes__head" data-reveal>
+        <h2>Comment ça se passe</h2>
+        <p class="lead">Pas de formulaire, pas d’engagement compliqué. Tout commence par un appel.</p>
+      </div>
+      <div class="etapes__path">
+        <svg class="etapes__wave" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M0 40 Q100 4 200 40 T400 40 T600 40 T800 40 T1000 40 T1200 40"
+            fill="none"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+        <ol class="etapes__list" data-reveal>
+          {
+            etapes.map((e) => (
+              <li>
+                <span class="etapes__dot" aria-hidden="true" />
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CESU : champ de sable, le chiffre en très grand -->
+  <section id="cesu" class="section cesu">
+    <div class="container cesu__grid">
+      <p class="cesu__figure" aria-hidden="true" data-reveal><span>50&nbsp;%</span></p>
+      <div class="cesu__text" data-reveal>
+        <h2>Payez en CESU, récupérez la moitié</h2>
+        <p>
+          Vous pouvez me régler en <strong>Chèque Emploi Service Universel (CESU)</strong>, et vous
+          bénéficiez de <strong>50&nbsp;% de crédit d’impôt</strong> sur les sommes versées.
+        </p>
+        <p>
+          Concrètement&nbsp;: pour <strong>100&nbsp;€</strong> d’accompagnement, il ne vous en coûte
+          réellement que <strong>50&nbsp;€</strong>. Le crédit d’impôt s’applique même si vous n’êtes pas
+          imposable, dans la limite des plafonds prévus par la loi.
+        </p>
+        <img class="cesu__logo" src={url('/images/cesu.png')} alt="Cesu, un service des Urssaf" width="360" height="153" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE : mosaïque de photos des trois villes -->
+  <section id="zone" class="section zone">
+    <div class="container">
+      <div class="zone__head" data-reveal>
+        <h2>Où je vous accompagne</h2>
+        <p class="lead">
+          Entre la côte basque et le sud des Landes. Vous habitez une commune proche&nbsp;? Appelez-moi, nous
+          verrons ensemble.
+        </p>
+      </div>
+      <ul class="zone__grid" role="list" data-reveal>
         {
-          cities.map((c) => (
-            <li class="city">
-              <h3>{c.name}</h3>
-              <p>{c.text}</p>
+          villes.map((v) => (
+            <li class="ville">
+              <div class="ville__frame">
+                <Image src={v.img} widths={[500, 900, 1300]} sizes="(max-width: 800px) 100vw, 50vw" alt={v.alt} />
+              </div>
+              <h3>{v.name}</h3>
+              <p>{v.text}</p>
             </li>
           ))
         }
@@ -201,28 +319,19 @@ const cities = [
 
   <!-- CONTACT -->
   <section id="contact" class="section contact">
-    <div class="container contact__inner">
-      <img
-        class="contact__illustration"
-        src="/images/illustration.png"
-        alt="Une accompagnatrice et une dame âgée qui se sourient, au soleil"
-        width="454"
-        height="354"
-      />
+    <div class="container contact__inner" data-reveal>
       <h2>Parlons-en simplement</h2>
       <p class="lead">
         Un appel suffit pour faire connaissance, comprendre vos envies et organiser une première sortie.
       </p>
-
       <a class="btn btn--call btn--big" href={contact.phoneHref} data-cta>
         <PhoneIcon />
         <span><span class="hide-mobile">Appeler le </span>{contact.phoneDisplay}</span>
       </a>
-
       {
         contact.email && (
           <p class="contact__mail">
-            Vous préférez écrire ? <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            Vous préférez écrire&nbsp;? <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>
         )
       }
@@ -248,7 +357,7 @@ const cities = [
               Les informations saisies servent uniquement à vous recontacter au sujet de votre demande.
               Elles ne sont ni cédées ni utilisées à d'autres fins, et sont supprimées au plus tard un an
               après notre dernier échange. Vous pouvez y accéder, les rectifier ou les faire effacer en me
-              contactant. Voir les <a href="/mentions-legales/">mentions légales</a>.
+              contactant. Voir les <a href={url('/mentions-legales/')}>mentions légales</a>.
             </p>
           </form>
         )
@@ -258,270 +367,427 @@ const cities = [
 </Base>
 
 <style>
-  .eyebrow {
-    display: inline-block;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    color: var(--pink-dark);
-    background: var(--white);
-    padding: 0.3em 0.9em;
-    border-radius: 999px;
-    margin-bottom: 1.2rem;
-  }
-
-  /* Héro */
+  /* ---------- Héro ---------- */
   .hero {
-    position: relative;
-    background:
-      radial-gradient(circle at 78% 30%, rgba(246, 178, 74, 0.38), transparent 45%),
-      radial-gradient(circle at 10% 90%, rgba(236, 91, 141, 0.16), transparent 40%),
-      linear-gradient(180deg, #ffeee6 0%, #fde0e3 100%);
-    padding-top: clamp(2rem, 6vw, 4.5rem);
+    padding-top: 0.4rem;
   }
-  .hero__inner {
+  .hero .container {
+    position: relative;
+  }
+  .hero__panel {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-height: min(84vh, 46rem);
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: clamp(1.5rem, 5vw, 4rem);
-    align-items: center;
-    padding-bottom: clamp(4rem, 9vw, 7rem);
+    align-items: end;
+    color: var(--white);
+    background: var(--night);
+  }
+  .hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+    animation: hero-drift 18s var(--ease) both;
+  }
+  /* Voile neutre sous le texte, pour la lisibilité */
+  .hero__panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* taste-skill-ignore : voile neutre sous le texte d'une photo */
+    background:
+      linear-gradient(to top, rgba(26, 19, 14, 0.78) 0%, rgba(26, 19, 14, 0.35) 45%, rgba(26, 19, 14, 0) 70%), /* taste-skill-ignore */
+      linear-gradient(to right, rgba(26, 19, 14, 0.35) 0%, rgba(26, 19, 14, 0) 60%); /* taste-skill-ignore */
+  }
+  .hero__text {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    max-width: 44rem;
+  }
+  .hero h1 {
+    margin-bottom: 0.4em;
   }
   .hero__intro {
-    font-size: 1.2rem;
-    max-width: 32em;
+    font-size: 1.15rem;
+    max-width: 30em;
+    color: #f6efe6;
   }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    align-items: center;
-    margin-block: 1.8rem 1.4rem;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
   }
   .btn--big {
-    font-size: 1.2rem;
-    padding: 0.8em 1.6em;
-    line-height: 1.2;
+    font-size: 1.12rem;
+    padding: 0.85em 1.6em;
   }
-  .btn__sub {
-    font-size: 1.05rem;
-    letter-spacing: 0.03em;
+  .hero__num {
+    white-space: nowrap;
   }
-  .hero__cesu {
+
+  .hero__card {
+    position: absolute;
+    right: calc(var(--gutter) + clamp(1rem, 3vw, 2.5rem));
+    bottom: clamp(1rem, 3vw, 2.5rem);
+    z-index: 2;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
-    font-weight: 700;
-    color: var(--ink);
+    gap: 1rem;
+    background: var(--paper);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.4rem 0.9rem 0.9rem;
+    max-width: 23rem;
+    animation: card-in 1s 0.4s var(--ease) both;
   }
-  .badge {
-    background: var(--indigo);
-    color: var(--white);
-    border-radius: 8px;
-    padding: 0.25em 0.7em;
-    font-size: 0.9rem;
-  }
-  .hero__photo {
-    margin: 0;
-  }
-  .hero__photo img,
-  .photo-placeholder {
-    width: 100%;
-    aspect-ratio: 4 / 5;
+  .hero__card img {
+    width: 4.6rem;
+    height: 4.6rem;
+    border-radius: 50%;
     object-fit: cover;
     object-position: 50% 30%;
-    border-radius: 200px 200px var(--radius) var(--radius);
-    box-shadow: 0 20px 50px rgba(179, 40, 92, 0.2);
-    border: 6px solid var(--white);
+    flex: none;
   }
-  .photo-placeholder {
-    display: grid;
-    place-items: center;
-    background:
-      radial-gradient(circle at 50% 38%, #fff 0 18%, transparent 18.5%),
-      linear-gradient(160deg, var(--sun), var(--pink));
-    color: var(--white);
+  .hero__card p {
+    margin: 0;
+    line-height: 1.3;
+  }
+  .hero__card-name {
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+  }
+  .hero__card-role {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .hero__card-cesu {
+    font-size: 0.88rem;
     font-weight: 700;
-    font-size: 1.1rem;
-  }
-  .photo-placeholder span {
-    margin-top: 55%;
-    background: rgba(42, 31, 122, 0.75);
-    padding: 0.3em 0.9em;
-    border-radius: 999px;
-  }
-  .waves {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    width: 100%;
-    height: clamp(50px, 8vw, 110px);
+    color: var(--rose);
+    margin-top: 0.35rem !important;
   }
 
-  /* Pour vous / pour un proche */
-  .audience {
-    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  @keyframes hero-drift {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
   }
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- Pour vous / pour un proche ---------- */
   .audience__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-    gap: 1.4rem;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
   }
-  .audience__card {
-    background: #fff4ea;
-    border-left: 6px solid var(--coral);
-    border-radius: var(--radius);
-    padding: clamp(1.4rem, 4vw, 2.2rem);
+  .audience__statement {
+    font-family: var(--font-title);
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    line-height: 1.3;
+    color: var(--ink-soft);
+    max-width: 22em;
   }
-  .audience__card--alt {
-    background: var(--pink-mist);
-    border-left-color: var(--pink);
+  .audience__cols {
+    display: grid;
+    gap: 2.4rem;
+    padding-top: 0.6rem;
   }
-  .audience__card h2 {
-    margin-bottom: 0.4em;
+  .audience__cols h3 {
+    color: var(--rose);
   }
-  .audience__card p {
-    font-size: 1.1rem;
-    margin-bottom: 1.3rem;
+  .audience__cols p {
+    margin: 0;
   }
 
-  /* Services */
-  .services {
+  /* ---------- Sorties ---------- */
+  .sorties {
+    padding-top: 0;
+  }
+  .sorties__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 0.5rem 3rem;
+    margin-bottom: 2.4rem;
+  }
+  .sorties__head h2,
+  .sorties__head p {
+    margin-bottom: 0;
+  }
+  .sorties__list {
+    --g: clamp(1rem, 1.8vw, 1.4rem);
     list-style: none;
     padding: 0;
-    margin: 2.5rem 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-    gap: 1.4rem;
-  }
-  .service {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 1.6rem;
-    box-shadow: 0 4px 16px rgba(120, 60, 40, 0.07);
-  }
-  .service p {
     margin: 0;
-    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.4rem var(--g);
   }
-  .service__icon {
-    display: inline-grid;
-    place-items: center;
-    width: 3.4rem;
-    height: 3.4rem;
-    border-radius: 50%;
-    background: var(--peach);
-    margin-bottom: 1rem;
+  .sortie {
+    flex: 1 1 0;
+    min-width: 0;
   }
-  .service__icon svg {
-    width: 2.1rem;
-    height: 2.1rem;
-    fill: none;
-    stroke: var(--coral-dark);
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .sortie__frame {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    margin-bottom: 1.1rem;
+    background: var(--sand);
   }
-  .service__icon--heart,
-  .service__icon--frame {
-    background: var(--pink-soft);
+  .sortie__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
   }
-  .service__icon--heart svg,
-  .service__icon--frame svg {
-    stroke: var(--pink-dark);
+  .sortie:hover .sortie__frame img {
+    transform: scale(1.05);
   }
-  .service__icon--wave,
-  .service__icon--pot {
-    background: #fde7c4;
+  .sortie h3 {
+    font-size: clamp(1.3rem, 1.7vw, 1.5rem);
+    margin-bottom: 0.35em;
+  }
+  .sortie p {
+    margin: 0;
+    font-size: 0.95rem;
   }
 
-  /* CESU */
+  /* Répit des aidants : l'illustration des deux dames, en face du texte */
+  .repit {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    background: var(--sand);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(10rem, 18rem) 1fr;
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .repit__illus {
+    width: 100%;
+  }
+  .repit__text h3 {
+    font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+    line-height: 1.1;
+    max-width: 16em;
+  }
+  .repit__text p {
+    margin: 0;
+    max-width: 32em;
+  }
+
+  /* ---------- Magda (section sombre) ---------- */
+  .magda {
+    background: var(--powder);
+    color: var(--ink);
+  }
+  .magda__grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 7vw, 7rem);
+    align-items: center;
+  }
+  .magda__photo {
+    margin: 0;
+  }
+  .magda__photo img {
+    width: 100%;
+    max-width: 30rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 32%;
+    border-radius: 50%;
+    margin-inline: auto;
+    outline: 12px solid var(--white);
+  }
+  .magda__text p {
+    max-width: 34em;
+  }
+  .magda__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0 0;
+  }
+  .magda__facts div {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+  }
+  .magda__facts dt {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--rose);
+    line-height: 1.2;
+  }
+  .magda__facts dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Étapes : une vague et trois points ---------- */
+  .etapes__head {
+    max-width: 40rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .etapes__path {
+    position: relative;
+  }
+  .etapes__wave {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    overflow: visible;
+  }
+  .etapes__wave path {
+    stroke: var(--rose);
+    stroke-width: 2.5;
+    opacity: 0.5;
+    stroke-linecap: round;
+  }
+  .etapes__list {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+  }
+  .etapes__list li {
+    padding-inline: clamp(0.8rem, 2vw, 1.6rem);
+  }
+  .etapes__dot {
+    display: block;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--rose);
+    outline: 10px solid var(--paper);
+    margin: calc(40px - 0.7rem) auto 2rem;
+  }
+
+  .etapes__list h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    margin-bottom: 0.35em;
+  }
+  .etapes__list p {
+    margin: 0 auto;
+    max-width: 21em;
+  }
+
+  /* ---------- CESU ---------- */
   .cesu {
+    background: var(--sand);
+  }
+  .cesu__grid {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: clamp(1.5rem, 5vw, 3.5rem);
+    gap: clamp(1.5rem, 6vw, 6rem);
     align-items: center;
-    background: linear-gradient(135deg, #fff 0%, #fff4e6 100%);
-    border: 3px solid var(--sun);
-    border-radius: 28px;
-    padding: clamp(1.5rem, 5vw, 3rem);
   }
   .cesu__figure {
-    display: grid;
-    place-items: center;
-    text-align: center;
-    width: clamp(10rem, 22vw, 13rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--coral-dark);
-    color: var(--white);
-    box-shadow: 0 0 0 10px var(--pink-soft);
-    align-content: center;
-  }
-  .cesu__pct {
+    margin: 0;
     font-family: var(--font-title);
-    font-size: clamp(2.8rem, 7vw, 3.8rem);
-    line-height: 1;
+    font-size: clamp(6rem, 17vw, 14rem);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: var(--rose);
   }
-  .cesu__label {
-    font-weight: 700;
-    font-size: 0.95rem;
-    max-width: 8em;
+  .cesu__figure span {
+    display: block;
+  }
+  .cesu__text {
+    max-width: 36rem;
   }
   .cesu__logo {
-    width: 9rem;
-    height: auto;
-    margin-bottom: 1.5rem;
-  }
-  .cesu__big {
-    font-size: 1.2rem;
+    width: 8rem;
+    margin-top: 1.6rem;
+    mix-blend-mode: multiply;
   }
 
-  /* Villes */
-  .cities {
+  /* ---------- Zone ---------- */
+  .zone__head {
+    margin-bottom: 2.4rem;
+  }
+  .zone__grid {
     list-style: none;
     padding: 0;
-    margin: 2rem 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 1.2rem;
-  }
-  .city {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 1.4rem 1.6rem;
-    border-top: 6px solid var(--coral);
-  }
-  .city:nth-child(2) {
-    border-top-color: var(--sun);
-  }
-  .city:nth-child(3) {
-    border-top-color: var(--pink);
-  }
-  .city h3 {
-    font-family: var(--font-title);
-    font-weight: 600;
-    font-size: 1.5rem;
-    margin-bottom: 0.3em;
-  }
-  .city p {
     margin: 0;
-    color: var(--ink-soft);
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    grid-template-rows: auto auto;
+    gap: clamp(1.2rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2rem);
+  }
+  .ville:first-child {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+  }
+  .ville:first-child .ville__frame {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 22rem;
+  }
+  .ville:first-child .ville__frame img {
+    object-position: 50% 75%;
+  }
+  .ville__frame {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.9rem;
+  }
+  .ville__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .ville:hover .ville__frame img {
+    transform: scale(1.04);
+  }
+  .ville h3 {
+    margin-bottom: 0.2em;
+  }
+  .ville p {
+    margin: 0;
+    font-size: 0.95rem;
   }
 
-  /* Contact */
+  /* ---------- Contact ---------- */
   .contact {
-    text-align: center;
-    background: linear-gradient(180deg, var(--cream) 0%, var(--pink-soft) 100%);
+    padding-top: 0;
   }
-  .contact__illustration {
-    width: min(22rem, 100%);
-    margin: 0 auto 1.5rem;
+  .contact__inner {
+    text-align: center;
+    display: grid;
+    justify-items: center;
   }
   .contact .lead {
-    margin-inline: auto;
     margin-bottom: 1.8rem;
   }
   .contact__mail {
@@ -529,6 +795,7 @@ const cities = [
   }
   .form {
     max-width: 34rem;
+    width: 100%;
     margin: 2.5rem auto 0;
     text-align: left;
     background: var(--white);
@@ -547,9 +814,9 @@ const cities = [
     font: inherit;
     font-weight: 400;
     padding: 0.7em 0.8em;
-    border: 2px solid #d9c4b8;
-    border-radius: 10px;
-    background: var(--cream);
+    border: 2px solid var(--sand-deep);
+    border-radius: 12px;
+    background: var(--paper);
     color: var(--ink);
   }
   .optional {
@@ -562,156 +829,129 @@ const cities = [
     margin: 0;
   }
 
-  @media (max-width: 800px) {
-    .hero__inner {
-      grid-template-columns: 1fr;
+  /* ---------- Tablette ---------- */
+  @media (max-width: 1000px) {
+    .hero__card {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      margin: -1.4rem auto 0;
+      width: calc(100% - 1.6rem);
+      max-width: 34rem;
     }
-    .hero__photo {
-      order: -1;
-      max-width: 17rem;
-      margin-inline: auto;
+    .sortie {
+      flex: 0 0 calc((100% - 2 * var(--g)) / 3);
     }
-    .cesu {
+    .magda__facts {
       grid-template-columns: 1fr;
-      justify-items: center;
-      text-align: center;
     }
   }
 
-  /* Téléphone : l'essentiel dans le premier écran, une page plus courte */
-  @media (max-width: 640px) {
-    .hero {
-      padding-top: 1.2rem;
+  @media (max-width: 800px) {
+    .audience__grid,
+    .magda__grid,
+    .cesu__grid {
+      grid-template-columns: 1fr;
     }
-    /* Ordre : villes, titre, puis photo et présentation côte à côte, puis les actions */
-    .hero__inner {
-      grid-template-columns: clamp(6.5rem, 32vw, 8.5rem) 1fr;
-      grid-template-areas:
-        'eyebrow eyebrow'
-        'title title'
-        'photo intro'
-        'actions actions'
-        'cesu cesu';
-      gap: 0 1rem;
-      align-items: center;
-      padding-bottom: 3.5rem;
+    .etapes__wave {
+      display: none;
+    }
+    .etapes__list {
+      grid-template-columns: 1fr;
+      text-align: left;
+      gap: 2rem;
+    }
+    .etapes__list li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 1.2rem;
+      padding: 0;
+    }
+    .etapes__dot {
+      grid-row: span 2;
+      margin: 0.5rem 0 0;
+      outline: none;
+    }
+    .etapes__list p {
+      margin: 0;
+    }
+    .magda__photo img {
+      max-width: 18rem;
+    }
+    .zone__grid {
+      grid-template-columns: 1fr;
+    }
+    .ville:first-child {
+      grid-row: auto;
+    }
+    .ville:first-child .ville__frame {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  /* ---------- Téléphone ---------- */
+  @media (max-width: 640px) {
+    .hero__panel {
+      min-height: 33rem;
+      border-radius: var(--radius-sm);
+    }
+    .hero__img {
+      object-position: 72% 50%;
     }
     .hero__text {
-      display: contents;
-    }
-    .eyebrow {
-      grid-area: eyebrow;
-      justify-self: start;
-      font-size: 0.75rem;
-      margin-bottom: 0.8rem;
-    }
-    .hero h1 {
-      grid-area: title;
-      margin-bottom: 1.1rem;
-    }
-    .hero__photo {
-      grid-area: photo;
-      order: 0;
-      max-width: none;
-      margin: 0;
-    }
-    .hero__photo img,
-    .photo-placeholder {
-      border-width: 4px;
-      border-radius: 999px 999px 14px 14px;
-      box-shadow: 0 10px 28px rgba(179, 40, 92, 0.2);
+      padding: 1.4rem 1.2rem 1.6rem;
     }
     .hero__intro {
-      grid-area: intro;
-      font-size: 0.98rem;
-      line-height: 1.5;
-      margin: 0;
+      font-size: 1rem;
     }
-    .hero__actions {
-      grid-area: actions;
-      margin-block: 2rem 1.8rem;
-    }
-    .hero__cesu {
-      grid-area: cesu;
-      gap: 0.7rem;
-      line-height: 1.5;
+    .audience__statement {
+      font-size: 1.3rem;
     }
     .btn--big {
       width: 100%;
-      justify-content: center;
     }
-
-    .audience__card {
-      padding: 1.2rem 1.3rem;
+    .hero__sep {
+      display: none;
     }
-    .audience__card p {
-      font-size: 1rem;
-      margin-bottom: 0;
+    .hero__num {
+      display: block;
     }
-
-    .services {
-      margin-top: 1.5rem;
-      gap: 0.8rem;
+    .hero__card img {
+      width: 3.8rem;
+      height: 3.8rem;
     }
-    .service {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: 1rem;
-      align-items: start;
-      padding: 1.1rem 1.2rem;
+    .sorties__list {
+      flex-direction: column;
+      gap: 2rem;
     }
-    .service__icon {
-      grid-row: span 2;
-      width: 2.8rem;
-      height: 2.8rem;
-      margin: 0;
+    .sortie__frame {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
     }
-    .service__icon svg {
-      width: 1.7rem;
-      height: 1.7rem;
+    .repit {
+      grid-template-columns: 1fr;
+      border-radius: var(--radius-sm);
     }
-    .service h3 {
-      margin-bottom: 0.25em;
-    }
-
-    .cesu {
-      padding: 1.5rem 1.2rem;
-      gap: 1.2rem;
+    .repit__illus {
+      max-width: 12rem;
     }
     .cesu__figure {
-      width: 8.5rem;
-      box-shadow: 0 0 0 6px var(--pink-soft);
+      font-size: 7rem;
     }
-    .cesu__pct {
-      font-size: 2.6rem;
+    .ville__frame {
+      border-radius: var(--radius-sm);
     }
-    .cesu__label {
-      font-size: 0.8rem;
-    }
-    .cesu__logo {
-      width: 7rem;
-      margin-inline: auto;
-    }
-    .cesu__big {
-      font-size: 1.05rem;
-    }
+  }
 
-    .cities {
-      margin-top: 1.2rem;
-      gap: 0.7rem;
+  @media (prefers-reduced-motion: reduce) {
+    .hero__img,
+    .hero__card {
+      animation: none;
     }
-    .city {
-      padding: 0.9rem 1.2rem;
-      border-top-width: 5px;
-    }
-    .city h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.1em;
-    }
-
-    .contact__illustration {
-      width: 14rem;
-      margin-bottom: 1rem;
+    .sortie__frame img,
+    .ville__frame img {
+      transition: none;
     }
   }
 </style>

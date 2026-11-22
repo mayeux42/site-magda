@@ -2,8 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// TODO : remplacer par le vrai nom de domaine une fois choisi.
+// SITE_URL et BASE_PATH sont fournis par le déploiement d'aperçu (GitHub Pages).
+// TODO : remplacer le domaine par défaut par le vrai nom de domaine une fois choisi.
 export default defineConfig({
-  site: 'https://www.magda-bien-vieillir.fr',
+  site: process.env.SITE_URL ?? 'https://www.magda-bien-vieillir.fr',
+  base: process.env.BASE_PATH ?? '/',
   integrations: [sitemap()],
 });

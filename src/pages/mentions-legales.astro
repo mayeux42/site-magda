@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { contact, formspreeId, legal } from '../config';
+import { photoCredits } from '../photos';
+import { url } from '../lib/url';
 ---
 
 <Base
@@ -61,7 +63,23 @@ import { contact, formspreeId, legal } from '../config';
         contraire. Toute reproduction sans autorisation est interdite.
       </p>
 
-      <p><a href="/">← Retour à l'accueil</a></p>
+      <h2 id="credits">Crédits photo</h2>
+      <p>
+        Les photographies de paysages et de lieux proviennent de Wikimedia Commons et de Flickr, sous licence
+        libre. Merci à leurs auteurs.
+      </p>
+      <ul class="credits">
+        {
+          photoCredits.map((c) => (
+            <li>
+              {c.subject} : « <a href={c.page}>{c.title}</a> », {c.author},{' '}
+              <a href={c.licenseUrl}>{c.license}</a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p><a href={url('/')}>← Retour à l'accueil</a></p>
     </div>
   </section>
 </Base>
@@ -71,7 +89,14 @@ import { contact, formspreeId, legal } from '../config';
     max-width: 46rem;
   }
   .legal h2 {
-    font-size: 1.4rem;
-    margin-top: 2rem;
+    font-size: 1.6rem;
+    margin-top: 2.2rem;
+  }
+  .credits {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+  .credits li {
+    margin-bottom: 0.4rem;
   }
 </style>

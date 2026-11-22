@@ -15,7 +15,7 @@ export const contact = {
   phoneHref: 'tel:+33663865467',
   phoneIntl: '+33663865467',
   // Laisser vide pour masquer le lien e-mail.
-  email: '', // À COMPLÉTER, ex. 'magda@exemple.fr'
+  email: 'laharrague.magali@orange.fr',
 };
 
 // Formulaire de contact (optionnel). Créer un formulaire sur https://formspree.io
@@ -30,7 +30,7 @@ export const photo = {
 };
 
 export const legal = {
-  fullName: 'Magda NOM', // À COMPLÉTER : prénom et nom
+  fullName: 'Magali Laharrague',
   status: 'Entrepreneur individuel (micro-entreprise)', // À COMPLÉTER / vérifier
   siret: '000 000 000 00000', // À COMPLÉTER
   address: 'Adresse professionnelle, 40530 Ondres', // À COMPLÉTER
