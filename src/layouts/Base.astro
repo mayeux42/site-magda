@@ -58,7 +58,10 @@ const jsonLd = {
       <div class="container site-header__inner">
         <a class="brand" href={url('/')}>
           <img src={url('/images/logo-fleur.png')} alt="" width="200" height="180" />
-          <span class="brand__text">Accompagnement au bien vieillir</span>
+          <span class="brand__text">
+            Accompagnement au bien vieillir
+            <span class="brand__zone">Pays basque et Landes</span>
+          </span>
         </a>
         <nav class="site-nav" aria-label="Navigation principale">
           <a href={`${home}#activites`}>Les activités</a>
@@ -153,12 +156,18 @@ const jsonLd = {
     height: auto;
   }
   .brand__text {
-    font-size: 1.7rem;
+    font-size: 1.55rem;
     font-weight: 800;
     font-stretch: 75%;
-    line-height: 0.95;
+    line-height: 1;
     letter-spacing: -0.02em;
     white-space: nowrap;
+  }
+  .brand__zone {
+    margin-left: 0.35em;
+    padding-left: 0.5em;
+    border-left: 2px solid var(--sand-deep);
+    font-weight: 550;
   }
   .site-nav {
     display: flex;
@@ -217,7 +226,7 @@ const jsonLd = {
     display: none;
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1240px) {
     .site-header {
       position: static;
     }
@@ -225,6 +234,19 @@ const jsonLd = {
       flex-direction: column;
       gap: 0.5rem;
     }
+  }
+
+  @media (max-width: 780px) {
+    /* Trop étroit pour une seule ligne lisible : la zone passe dessous */
+    .brand__zone {
+      display: block;
+      margin: 0.25rem 0 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  @media (max-width: 1000px) {
     .site-footer__grid {
       grid-template-columns: 1fr;
     }
