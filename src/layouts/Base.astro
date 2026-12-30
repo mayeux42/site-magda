@@ -58,11 +58,9 @@ const jsonLd = {
       <div class="container site-header__inner">
         <a class="brand" href={url('/')}>
           <img src={url('/images/logo-fleur.png')} alt="" width="200" height="180" />
-          <span class="brand__text">
-            Accompagnement au bien vieillir{' '}
-            <span class="brand__zone">Pays basque et Landes</span>
-          </span>
+          <span class="brand__text">Accompagnement au bien vieillir</span>
         </a>
+        <span class="zone">Pays basque et Landes</span>
         <nav class="site-nav" aria-label="Navigation principale">
           <a href={`${home}#activites`}>Les activités</a>
           <a href={`${home}#magda`}>Qui suis-je&nbsp;?</a>
@@ -167,20 +165,27 @@ const jsonLd = {
     display: flex;
     gap: 0.5rem;
   }
+  .zone,
   .site-nav a {
     display: flex;
     align-items: center;
     min-height: 2.5rem;
     padding-inline: 1.1rem;
     border-radius: 99px;
-    background: var(--powder);
-    color: var(--rose-deep);
-    text-decoration: none;
     font-size: 1.2rem;
     font-weight: 750;
     font-stretch: 75%;
     letter-spacing: -0.01em;
     white-space: nowrap;
+  }
+  .zone {
+    background: var(--ocean-pale);
+    color: var(--ocean);
+  }
+  .site-nav a {
+    background: var(--powder);
+    color: var(--rose-deep);
+    text-decoration: none;
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
@@ -225,16 +230,13 @@ const jsonLd = {
       position: static;
     }
     .site-header__inner {
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 0.5rem;
     }
-  }
-
-  @media (max-width: 780px) {
-    /* Trop étroit pour une seule ligne lisible : la zone passe dessous */
-    .brand__zone {
-      display: block;
-      margin-top: 0.15rem;
+    .brand {
+      flex-basis: 100%;
+      justify-content: center;
     }
   }
 
@@ -255,7 +257,7 @@ const jsonLd = {
       font-size: min(1.7rem, 6vw); /* tient sur une ligne sur tous les téléphones */
     }
     .site-nav {
-      align-self: stretch;
+      flex-basis: 100%;
       gap: 0.4rem;
     }
     .site-nav a {

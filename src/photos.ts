@@ -43,4 +43,12 @@ export const photoCredits = [
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr',
     page: 'https://commons.wikimedia.org/wiki/File:Anglet_chambre_d%27amour.jpg',
   },
+  {
+    subject: 'Le dessin des deux mains (couleurs modifiées)',
+    title: 'Handshake',
+    author: 'EmojiOne',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.fr',
+    page: 'https://icon-sets.iconify.design/emojione/handshake/',
+  },
 ];

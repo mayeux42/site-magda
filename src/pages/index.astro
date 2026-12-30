@@ -148,13 +148,15 @@ const etapes = [
 
       <div class="repit">
         <div>
+          <img src={url('/images/mains.svg')} alt="" width="164" height="130" loading="lazy" />
           <h3>Un relais pour les proches aidants</h3>
           <p>
-            Vous aidez votre parent au quotidien&nbsp;? Ma présence rassurante vous permet de souffler et
+            Vous aidez votre parent au quotidien&nbsp;?<br />Ma présence rassurante vous permet de souffler et
             de prendre un vrai temps de répit.
           </p>
         </div>
         <div>
+          <img src={url('/images/projets.svg')} alt="" width="164" height="130" loading="lazy" />
           <h3>Un coup de main pour vos projets personnels</h3>
           <p>
             Vous préparez un voyage, un déménagement ou une fête de famille&nbsp;? Je vous aide à tout organiser dans la
@@ -392,6 +394,12 @@ const etapes = [
   }
   .repit > div + div {
     background: var(--sand);
+  }
+  .repit img {
+    display: block;
+    width: 8.2rem;
+    height: auto;
+    margin-bottom: 1.1rem;
   }
   .repit h3 {
     font-size: clamp(2rem, 3.8vw, 2.9rem);

@@ -17,7 +17,9 @@
   --rose-deep: #86304c;
   --rose-light: #f2b6c8; /* le rose sur fond sombre */
   --white: #fffdf9;
-  --powder: #f4dfe2; /* rose poudré, clair et aérien : fond de la présentation de Magda */
+  --powder: #f4dfe2;
+  --ocean: #1f4f6b; /* bleu de l'océan, pour la zone « Pays basque et Landes » */
+  --ocean-pale: #d3e4ee; /* rose poudré, clair et aérien : fond de la présentation de Magda */
 
   --font-body: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-title: var(--font-body);
