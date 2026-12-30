@@ -59,7 +59,7 @@ const jsonLd = {
         <a class="brand" href={url('/')}>
           <img src={url('/images/logo-fleur.png')} alt="" width="200" height="180" />
           <span class="brand__text">
-            Accompagnement au bien vieillir
+            Accompagnement au bien vieillir{' '}
             <span class="brand__zone">Pays basque et Landes</span>
           </span>
         </a>
@@ -163,12 +163,6 @@ const jsonLd = {
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
-  .brand__zone {
-    margin-left: 0.35em;
-    padding-left: 0.5em;
-    border-left: 2px solid var(--sand-deep);
-    font-weight: 550;
-  }
   .site-nav {
     display: flex;
     gap: 0.5rem;
@@ -240,9 +234,7 @@ const jsonLd = {
     /* Trop étroit pour une seule ligne lisible : la zone passe dessous */
     .brand__zone {
       display: block;
-      margin: 0.25rem 0 0;
-      padding: 0;
-      border: 0;
+      margin-top: 0.15rem;
     }
   }
 
