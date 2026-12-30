@@ -4,10 +4,11 @@
 export const site = {
   name: 'Magda — Accompagnement au bien vieillir',
   shortName: 'Magda',
-  title: 'Accompagnement seniors à Bayonne, Ondres et Capbreton | Magda',
+  title: 'Dame de compagnie pour seniors, d’Anglet à Capbreton (64, 40)',
   description:
-    "Magda accompagne les seniors autonomes à Bayonne, Ondres et Capbreton : promenades, marché, musée, cuisine, répit des aidants. Règlement CESU, 50 % de crédit d'impôt.",
-  cities: ['Bayonne', 'Ondres', 'Capbreton'],
+    'Accompagnatrice pour personnes âgées au Pays basque et dans les Landes : sorties, courses, rendez-vous médicaux, cuisine, compagnie à domicile. CESU.',
+  // Lu par les moteurs de recherche uniquement, pas affiché sur la page.
+  cities: ['Anglet', 'Bayonne', 'Ondres', 'Capbreton'],
 };
 
 export const contact = {
@@ -31,13 +32,10 @@ export const photo = {
 
 export const legal = {
   fullName: 'Magali Laharrague',
-  status: 'Entrepreneur individuel (micro-entreprise)', // À COMPLÉTER / vérifier
-  siret: '000 000 000 00000', // À COMPLÉTER
-  address: 'Adresse professionnelle, 40530 Ondres', // À COMPLÉTER
-  sapDeclaration: '', // À COMPLÉTER : n° de déclaration Services à la personne (SAP), si obtenu
+  // Magda est salariée de ses clients (particuliers employeurs, CESU) : ni entreprise, ni SIRET.
   host: {
-    name: 'Netlify, Inc.', // ou Cloudflare, Inc. selon l'hébergeur retenu
-    address: '512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis',
-    website: 'https://www.netlify.com',
+    name: 'GitHub, Inc. (GitHub Pages)', // à changer si le site déménage
+    address: '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis',
+    website: 'https://github.com',
   },
 };

@@ -1,6 +1,6 @@
 # Magda — Accompagnement au bien vieillir
 
-Site vitrine statique (Astro) pour l'accompagnement de seniors autonomes à Bayonne, Ondres et Capbreton.
+Site vitrine statique (Astro) pour l'accompagnement de seniors autonomes d'Anglet à Capbreton.
 
 ## Démarrer
 
@@ -16,8 +16,8 @@ npm run preview  # sert dist/ en local
 Tout se trouve dans [`src/config.ts`](src/config.ts) :
 
 - **Photo de Magda** : déposer le fichier dans `public/images/` (format portrait, ~1000×1250 px) et renseigner `photo.src`.
-- **Mentions légales** : nom complet, statut, SIRET, adresse, n° de déclaration Services à la personne.
-- **Hébergeur** : Netlify par défaut ; remplacer par Cloudflare, Inc. si le site est déployé sur Cloudflare Pages.
+- **Mentions légales** : nom complet et hébergeur. Pas de SIRET : Magda est salariée de ses clients (CESU).
+- **Hébergeur** : GitHub Pages pour l'instant ; à changer si le site déménage.
 - **E-mail** (optionnel) : renseigner `contact.email` pour afficher un lien mailto.
 - **Formulaire** (optionnel) : créer un formulaire sur formspree.io et coller son identifiant dans `formspreeId`. La mention RGPD s'affiche automatiquement.
 

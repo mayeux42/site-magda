@@ -1,9 +1,8 @@
-@import '@fontsource/atkinson-hyperlegible/400.css';
-@import '@fontsource/atkinson-hyperlegible/700.css';
-@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
 
-/* Proposition « zen » : papier chaud, encre brune, une note de rose (celui du logo),
-   une seule section sombre. Titres en Newsreader, texte en Atkinson Hyperlegible (lisibilité seniors). */
+/* Direction artistique inspirée d'atelierveine.com : grands blocs de couleur arrondis, titres très gras
+   et serrés (Bricolage Grotesque).
+   Les couleurs restent celles de Magda : papier, sable, rose du logo, rose poudré, brun. */
 :root {
   --paper: #f3ede4;
   --sand: #e8dccb;
@@ -20,14 +19,14 @@
   --white: #fffdf9;
   --powder: #f4dfe2; /* rose poudré, clair et aérien : fond de la présentation de Magda */
 
-  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-title: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-title: var(--font-body);
 
-  --radius: 28px;
+  --radius: 24px;
   --radius-sm: 18px;
   --maxw: 1240px;
   --gutter: clamp(1rem, 3.2vw, 2rem);
-  --section: clamp(4.5rem, 10vw, 8.5rem);
+  --section: clamp(2.2rem, 4.6vw, 3.6rem);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -49,11 +48,9 @@ html {
 body {
   margin: 0;
   background-color: var(--paper);
-  /* Grain de papier très léger, comme Eriro */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.2 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--ink);
   font-family: var(--font-body);
-  line-height: 1.6;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -67,28 +64,27 @@ h1,
 h2,
 h3 {
   font-family: var(--font-title);
-  font-weight: 400;
+  font-weight: 750;
+  font-stretch: 75%;
   color: inherit;
-  margin: 0 0 0.5em;
-  font-optical-sizing: auto;
+  margin: 0 0 0.45em;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.3rem, 5.6vw, 4.6rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.7rem, 6.2vw, 4.7rem);
+  line-height: 0.92;
 }
 
 h2 {
-  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+  line-height: 0.96;
 }
 
 h3 {
-  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+  line-height: 1.02;
 }
 
 p {
@@ -140,7 +136,7 @@ a:hover {
   border-radius: 999px;
   border: 2px solid transparent;
   font: inherit;
-  font-weight: 700;
+  font-weight: 650;
   font-size: 1.02rem;
   line-height: 1.2;
   text-decoration: none;
@@ -203,34 +199,6 @@ a:hover {
   white-space: nowrap;
 }
 
-/* Apparitions douces au défilement (activées seulement si le script tourne) */
-.js [data-reveal] > * {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.9s var(--ease),
-    transform 0.9s var(--ease);
-}
-.js [data-reveal].is-in > * {
-  opacity: 1;
-  transform: none;
-}
-.js [data-reveal].is-in > :nth-child(2) {
-  transition-delay: 80ms;
-}
-.js [data-reveal].is-in > :nth-child(3) {
-  transition-delay: 160ms;
-}
-.js [data-reveal].is-in > :nth-child(4) {
-  transition-delay: 240ms;
-}
-.js [data-reveal].is-in > :nth-child(5) {
-  transition-delay: 320ms;
-}
-.js [data-reveal].is-in > :nth-child(n + 6) {
-  transition-delay: 400ms;
-}
-
 @media (max-width: 640px) {
   html {
     font-size: 112.5%; /* 18px sur téléphone */
@@ -248,11 +216,6 @@ a:hover {
     scroll-behavior: auto;
   }
   .btn {
-    transition: none;
-  }
-  .js [data-reveal] > * {
-    opacity: 1;
-    transform: none;
     transition: none;
   }
 }
